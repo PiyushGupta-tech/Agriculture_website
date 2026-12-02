@@ -1,3 +1,5 @@
+import { asset } from "@/lib/assets";
+
 const MEDIA = "https://media.bighaat.com";
 
 /** HD CDN params — avoid low-width + compress blur on wallpapers */
@@ -112,62 +114,62 @@ export const crops = [
   {
     name: "Red Chilli",
     slug: "red-chilli",
-    image: "/crops/red-chilli.jpg",
+    image: asset("/crops/red-chilli.jpg"),
   },
   {
     name: "Green Chilli",
     slug: "green-chilli",
-    image: "/crops/green-chilli.jpg",
+    image: asset("/crops/green-chilli.jpg"),
   },
   {
     name: "Tomato",
     slug: "tomato",
-    image: "/crops/tomato.jpg",
+    image: asset("/crops/tomato.jpg"),
   },
   {
     name: "Brinjal",
     slug: "brinjal",
-    image: "/crops/brinjal.jpg",
+    image: asset("/crops/brinjal.jpg"),
   },
   {
     name: "Paddy",
     slug: "paddy",
-    image: "/crops/paddy.jpg",
+    image: asset("/crops/paddy.jpg"),
   },
   {
     name: "Beans",
     slug: "beans",
-    image: "/crops/beans.jpg",
+    image: asset("/crops/beans.jpg"),
   },
   {
     name: "Cotton",
     slug: "cotton",
-    image: "/crops/cotton.jpg",
+    image: asset("/crops/cotton.jpg"),
   },
   {
     name: "Bitter gourd",
     slug: "bitter-gourd",
-    image: "/crops/bitter-gourd.jpg",
+    image: asset("/crops/bitter-gourd.jpg"),
   },
   {
     name: "Cauliflower",
     slug: "cauliflower",
-    image: "/crops/cauliflower.jpg",
+    image: asset("/crops/cauliflower.jpg"),
   },
   {
     name: "Rose",
     slug: "rose",
-    image: "/crops/rose.jpg",
+    image: asset("/crops/rose.jpg"),
   },
   {
     name: "Onion",
     slug: "onion",
-    image: "/crops/onion.jpg",
+    image: asset("/crops/onion.jpg"),
   },
   {
     name: "Okra",
     slug: "okra",
-    image: "/crops/okra.jpg",
+    image: asset("/crops/okra.jpg"),
   },
 ];
 
@@ -296,17 +298,17 @@ export const banners = {
   freeDelivery: hdMedia(`${MEDIA}/wsfbanners/Free%20Delivery_en_v2.webp`, 1600),
   featuredKatyayani: hdMedia(`${MEDIA}/wsfbanners/featured_katyayani_en.webp`),
   /** Golden-hour wheat field for Buy 1 Get 1 campaign */
-  bogoWheat: "/banners/buy1get1-wheat.jpg",
-  cropCareLocal: "/banners/crop-care.jpg",
-  cropDoctorLocal: "/banners/crop-doctor.jpg",
-  trackOrderLocal: "/banners/track-order.jpg",
+  bogoWheat: asset("/banners/buy1get1-wheat.jpg"),
+  cropCareLocal: asset("/banners/crop-care.jpg"),
+  cropDoctorLocal: asset("/banners/crop-doctor.jpg"),
+  trackOrderLocal: asset("/banners/track-order.jpg"),
 };
 
 /** Mid-page promotional ad tiles (wallpapers) */
 export const promoAds = [
   {
     name: "Daily Deals",
-    image: "/banners/daily-deals.png",
+    image: asset("/banners/daily-deals.png"),
     href: "/category/offers",
   },
   {
@@ -325,17 +327,17 @@ export const promoAds = [
 export const midWallpapers = [
   {
     name: "New Arrivals",
-    image: "/banners/mid-new-arrivals-cdn.webp",
+    image: asset("/banners/mid-new-arrivals-cdn.webp"),
     href: "/category/offers",
   },
   {
     name: "Seeds Online",
-    image: "/banners/mid-seeds-cdn.webp",
+    image: asset("/banners/mid-seeds-cdn.webp"),
     href: "/category/seeds",
   },
   {
     name: "Tarpaulin",
-    image: "/banners/mid-tarpaulin-cdn.webp",
+    image: asset("/banners/mid-tarpaulin-cdn.webp"),
     href: "/category/equipments",
   },
 ];

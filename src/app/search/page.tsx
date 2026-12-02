@@ -1,13 +1,13 @@
+"use client";
+
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { searchProducts } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
-export default async function SearchPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string }>;
-}) {
-  const { q = "" } = await searchParams;
+function SearchResults() {
+  const q = useSearchParams().get("q") ?? "";
   const results = searchProducts(q);
 
   return (
@@ -41,5 +41,13 @@ export default async function SearchPage({
         </div>
       )}
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={null}>
+      <SearchResults />
+    </Suspense>
   );
 }

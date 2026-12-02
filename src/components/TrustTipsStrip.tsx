@@ -1,10 +1,10 @@
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
 import { ShieldCheck } from "lucide-react";
 
 export type TrustTip = {
   title: string;
   desc: string;
-  Icon?: LucideIcon;
+  Icon?: ComponentType<{ className?: string }>;
 };
 
 /**

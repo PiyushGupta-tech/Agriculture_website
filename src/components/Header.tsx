@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Heart,
   Menu,
@@ -18,6 +18,7 @@ import DemoLogo from "@/components/DemoLogo";
 
 export default function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const { cartCount, wishlistCount } = useStore();
   const [query, setQuery] = useState("");
   const [mobileSearch, setMobileSearch] = useState(false);
@@ -134,17 +135,30 @@ export default function Header() {
       </div>
 
       {/* Category nav */}
-      <nav className="hidden border-t border-bh-border lg:block">
-        <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-2.5 text-sm font-semibold uppercase tracking-wide text-bh-muted">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="shrink-0 rounded-md px-3.5 py-2 hover:bg-bh-soft hover:text-bh-green"
-            >
-              {item.label}
-            </Link>
-          ))}
+      <nav className="hidden bg-gradient-to-r from-[#2C221E] via-[#3D2A1F] to-[#4A3226] shadow-[inset_0_-1px_0_rgba(229,169,60,0.28)] lg:block">
+        <div className="hide-scrollbar mx-auto flex max-w-7xl items-center gap-0.5 overflow-x-auto px-3 text-[13px] font-semibold uppercase tracking-[0.12em]">
+          {navItems.map((item) => {
+            const isActive =
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`group relative shrink-0 px-3.5 py-3.5 transition-colors duration-200 ${
+                  isActive ? "text-[#F0C25A]" : "text-white/80 hover:text-white"
+                }`}
+              >
+                {item.label}
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#F0C25A] via-[#E5A93C] to-[#C85A32] shadow-[0_0_12px_rgba(229,169,60,0.55)] transition-transform duration-300 ${
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
+              </Link>
+            );
+          })}
         </div>
       </nav>
 
