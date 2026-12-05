@@ -22,7 +22,7 @@ export default function SectionHeader({
       {href && (
         <Link
           href={href}
-          className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-bh-border bg-[#fffcf8] px-3.5 py-1.5 text-sm font-semibold text-bh-ink shadow-xs transition hover:border-bh-green hover:bg-bh-green hover:text-white"
+          className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-bh-border bg-[#fffcf8] px-3.5 py-1.5 text-sm font-semibold text-bh-ink shadow-sm transition hover:border-bh-green hover:bg-bh-green hover:text-white"
         >
           <span>View All</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

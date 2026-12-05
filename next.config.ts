@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   images: {
     // Static export has no image optimizer server, so serve files as-is
     unoptimized: true,
+    // Used by next/image quality props across banners and product cards
+    qualities: [75, 90, 100],
     remotePatterns: [
       { protocol: "https", hostname: "media.bighaat.com" },
       { protocol: "https", hostname: "www.bighaat.com" },
